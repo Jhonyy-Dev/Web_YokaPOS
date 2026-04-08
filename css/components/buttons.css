@@ -1,0 +1,286 @@
+/* ═══════════════════════════════════════════════════════════════
+   Button Components - POS NEXUS
+   Sistema de botones premium con efectos interactivos
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── BASE BUTTON ─── */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-xl);
+  font-family: var(--font-primary);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.02em;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  overflow: hidden;
+  transition: all var(--transition-base);
+  border: none;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 2px;
+}
+
+/* ─── PRIMARY BUTTON ─── */
+.btn--primary {
+  background: var(--gradient-primary);
+  color: var(--color-text-primary);
+  box-shadow: 
+    0 4px 15px rgba(99, 102, 241, 0.4),
+    0 0 30px rgba(99, 102, 241, 0.2);
+}
+
+.btn--primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 8px 25px rgba(99, 102, 241, 0.5),
+    0 0 40px rgba(99, 102, 241, 0.3);
+}
+
+.btn--primary:hover::before {
+  opacity: 1;
+}
+
+.btn--primary:active {
+  transform: translateY(0);
+}
+
+/* ─── SECONDARY BUTTON ─── */
+.btn--secondary {
+  background: var(--color-bg-glass);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  backdrop-filter: blur(10px);
+}
+
+.btn--secondary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-primary);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.btn--secondary span,
+.btn--secondary svg {
+  position: relative;
+  z-index: 1;
+}
+
+.btn--secondary:hover {
+  border-color: var(--color-border-accent);
+  transform: translateY(-2px);
+}
+
+.btn--secondary:hover::before {
+  opacity: 0.1;
+}
+
+/* ─── GHOST BUTTON ─── */
+.btn--ghost {
+  background: transparent;
+  color: var(--color-text-secondary);
+  border: 1px solid transparent;
+}
+
+.btn--ghost:hover {
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+  background: var(--color-bg-glass);
+}
+
+/* ─── OUTLINE BUTTON ─── */
+.btn--outline {
+  background: transparent;
+  color: var(--color-accent-primary);
+  border: 1px solid var(--color-border-accent);
+}
+
+.btn--outline:hover {
+  background: var(--color-accent-primary);
+  color: var(--color-bg-primary);
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+}
+
+/* ─── LARGE BUTTON ─── */
+.btn--lg {
+  padding: var(--space-lg) var(--space-2xl);
+  font-size: var(--text-base);
+  border-radius: var(--radius-xl);
+}
+
+/* ─── SMALL BUTTON ─── */
+.btn--sm {
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--text-xs);
+  border-radius: var(--radius-md);
+}
+
+/* ─── ICON BUTTON ─── */
+.btn--icon {
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+}
+
+.btn--icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ─── BUTTON WITH ANIMATED ICON ─── */
+.btn--animated .btn__icon {
+  transition: transform var(--transition-base);
+}
+
+.btn--animated:hover .btn__icon {
+  transform: translateX(4px);
+}
+
+/* ─── SHIMMER BUTTON ─── */
+.btn--shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn--shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left var(--transition-slow);
+}
+
+.btn--shimmer:hover::after {
+  left: 100%;
+}
+
+/* ─── PULSE BUTTON ─── */
+.btn--pulse {
+  animation: scale-pulse 2s ease-in-out infinite;
+}
+
+/* ─── GLOW BUTTON ─── */
+.btn--glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* ─── PRICE BUTTON ─── */
+.btn--price {
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-lg) var(--space-xl);
+}
+
+.btn__price {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--font-bold);
+}
+
+.btn__label {
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+  opacity: 0.8;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ─── BUTTON GROUP ─── */
+.btn-group {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.btn-group--center {
+  justify-content: center;
+}
+
+.btn-group--vertical {
+  flex-direction: column;
+}
+
+/* ─── CTA SECTION BUTTONS ─── */
+.btn--cta {
+  min-width: 220px;
+}
+
+/* ─── CURRENCY TOGGLE ─── */
+.currency-toggle {
+  display: inline-flex;
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  padding: var(--space-xs);
+}
+
+.currency-toggle__btn {
+  padding: var(--space-xs) var(--space-md);
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+  border-radius: var(--radius-full);
+  transition: all var(--transition-base);
+}
+
+.currency-toggle__btn.active {
+  background: var(--gradient-primary);
+  color: var(--color-text-primary);
+}
+
+.currency-toggle__btn:not(.active) {
+  color: var(--color-text-tertiary);
+}
+
+.currency-toggle__btn:not(.active):hover {
+  color: var(--color-text-primary);
+}
+
+/* ─── LOADING STATE ─── */
+.btn--loading {
+  position: relative;
+  color: transparent !important;
+  pointer-events: none;
+}
+
+.btn--loading::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: rotate-slow 1s linear infinite;
+  filter: invert(1);
+}
